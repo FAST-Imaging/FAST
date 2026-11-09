@@ -52,6 +52,7 @@ void View::removeAllRenderers() {
 
 void View::setBackgroundColor(Color color) {
     mBackgroundColor = color;
+    scheduleRedraw();
 }
 
 View::View() {
