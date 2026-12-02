@@ -374,8 +374,7 @@ DataHub::Download DataHub::download(std::string itemID, bool force) {
             toDownload.push(needs);
         }
         if(!isValidItemId(itemObject.id)) {
-            std::cerr << "Skipping data hub item with invalid id: '" << itemObject.id << "'" << std::endl;
-            continue;
+            throw Exception("Data hub item has an invalid id: '" + itemObject.id + "'");
         }
         auto folder = join(m_storageDirectory, itemObject.id);
         auto downloadName = "'" + itemObject.name + "'";
