@@ -1,4 +1,3 @@
-#include <FAST/Visualization/Plotting/LinePlotter.hpp>
 #include <FAST/Algorithms/ImageChannelConverter/ImageChannelConverter.hpp>
 #include "SSIM.hpp"
 

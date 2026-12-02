@@ -60,4 +60,8 @@ void SimpleDataObject<DataType>::set(DataType data) {
     m_data = data;
 }
 
+FAST_SIMPLE_DATA_OBJECT(FloatScalar, float);
+FAST_SIMPLE_DATA_OBJECT(FloatPoint, Vector2f);
+FAST_SIMPLE_DATA_OBJECT(String, std::string);
+
 } // end namespace

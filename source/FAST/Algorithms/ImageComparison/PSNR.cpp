@@ -1,4 +1,3 @@
-#include <FAST/Visualization/Plotting/LinePlotter.hpp>
 #include "PSNR.hpp"
 
 namespace fast {

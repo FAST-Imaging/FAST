@@ -5,9 +5,6 @@ class JKQTPGeoInfiniteLine;
 
 namespace fast {
 
-FAST_SIMPLE_DATA_OBJECT(FloatScalar, float);
-FAST_SIMPLE_DATA_OBJECT(FloatPoint, Vector2f);
-
 enum class PlottingStyle {
     BRIGHT,
     DARK

@@ -3,7 +3,6 @@
 #include <FAST/Importers/WholeSlideImageImporter.hpp>
 #include <FAST/Data/ImagePyramid.hpp>
 #include <FAST/Algorithms/GaussianSmoothing/GaussianSmoothing.hpp>
-#include <FAST/Visualization/Plotting/LinePlotter.hpp>
 #include <FAST/Algorithms/ImageCropper/ImageCropper.hpp>
 #include "PSNR.hpp"
 #include "SSIM.hpp"
