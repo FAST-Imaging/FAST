@@ -621,6 +621,11 @@ void View::paintGL() {
     mRuntimeManager->stopRegularTimer("paint");
 }
 
+void View::showEvent(QShowEvent *event) {
+    QOpenGLWidget::showEvent(event);
+    m_startTime = std::chrono::high_resolution_clock::now();
+}
+
 void View::resizeGL(int width, int height) {
     glViewport(0, 0, width, height);
 
@@ -647,6 +652,12 @@ void View::resizeGL(int width, int height) {
         aspect = (float) width / height;
         fieldOfViewX = aspect * fieldOfViewY;
         mPerspectiveMatrix = loadPerspectiveMatrix(fieldOfViewY, aspect, zNear, zFar);
+    }
+    std::chrono::duration<float, std::milli> duration = std::chrono::high_resolution_clock::now() - m_startTime;
+    if(duration.count() < 1000) {
+        // Qt will call resizeGL several times while it initializes all the widgets. We don't know when the final size is set.
+        // So we allow it to recalculate the camera as long within a certain duration from show event.
+        recalculateCamera();
     }
     scheduleRedraw();
 }

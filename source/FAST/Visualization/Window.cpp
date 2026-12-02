@@ -221,18 +221,19 @@ void Window::initializeQtApp() {
         }
 #endif
 
-        // Set default window icon
-        QApplication::setWindowIcon(QIcon((Config::getDocumentationPath() + "images/fast_icon.png").c_str()));
-
+        if(Config::hasGUI()) {
+            // Set default window icon
+            QApplication::setWindowIcon(QIcon((Config::getDocumentationPath() + "images/fast_icon.png").c_str()));
 #ifndef WIN32
-        // Get rid of font warning on linux
-        std::string env = Config::getDocumentationPath()+"/fonts/";
-        setenv("QT_QPA_FONTDIR", env.c_str(), 1);
+            // Get rid of font warning on linux
+            std::string env = Config::getDocumentationPath()+"/fonts/";
+            setenv("QT_QPA_FONTDIR", env.c_str(), 1);
 #endif
-        // Add all fonts in fonts folder
-        for(auto&& filename : getDirectoryList(join(Config::getDocumentationPath(), "fonts"))) {
-            if(filename.substr(filename.size()-4) == ".ttf") {
-                QFontDatabase::addApplicationFont(join(Config::getDocumentationPath(), "fonts", filename).c_str());
+            // Add all fonts in fonts folder
+            for(auto&& filename : getDirectoryList(join(Config::getDocumentationPath(), "fonts"))) {
+                if(filename.substr(filename.size()-4) == ".ttf") {
+                    QFontDatabase::addApplicationFont(join(Config::getDocumentationPath(), "fonts", filename).c_str());
+                }
             }
         }
     } else {
@@ -333,6 +334,31 @@ void Window::start() {
     if(mFullscreen) {
         mWidth = screenWidth;
         mHeight = screenHeight;
+
+#if defined(WIN32) || defined(__APPLE__)
+#else
+        if(Config::hasGUI()) {
+            // Fix fullscreen OpenGL X crash issue; tell compositor to not disable compositing of this window.
+            // See: https://specifications.freedesktop.org/wm/latest/ar01s05.html#id-1.6.20
+            auto display = XOpenDisplay(nullptr);
+            auto x11Window = static_cast<XID>(mWidget->winId());
+            auto property = XInternAtom(display, "_NET_WM_BYPASS_COMPOSITOR", False);
+            auto type = XInternAtom(display, "CARDINAL", False);
+            std::uint32_t value = 2; // The value to set
+
+            XChangeProperty(
+                    display,
+                    x11Window,
+                    property,
+                    type,
+                    32, // 32 bit format
+                    PropModeReplace,
+                    reinterpret_cast<unsigned char*>(&value),
+                    1 // nr of elements
+            );
+            XFlush(display);
+        }
+#endif
         mWidget->resize(mWidth, mHeight);
         mWidget->showFullScreen();
     } else if(mMaximized) {
@@ -340,6 +366,8 @@ void Window::start() {
         mHeight = screenHeight;
         mWidget->resize(mWidth, mHeight);
         mWidget->showMaximized();
+        mWidget->raise();
+        mWidget->activateWindow();
     } else {
         // Move window to center
         int x = (screenWidth - mWidth) / 2;
@@ -348,6 +376,8 @@ void Window::start() {
         mWidget->show();
         reportInfo() << "Resizing window to " << mWidth << " " << mHeight << reportEnd();
         mWidget->resize(mWidth, mHeight);
+        mWidget->raise();
+        mWidget->activateWindow();
     }
 
     auto autoClose = std::getenv("FAST_AUTO_CLOSE");

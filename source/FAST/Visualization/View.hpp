@@ -28,6 +28,7 @@ class FAST_EXPORT  View : public QOpenGLWidget, public ProcessObject, protected 
         void mouseReleaseEvent(QMouseEvent* event);
         void wheelEvent(QWheelEvent* event);
         void changeEvent(QEvent* event);
+        void showEvent(QShowEvent *event);
         bool eventFilter(QObject* object, QEvent* event);
         void setCameraInputConnection(DataChannel::pointer port);
         void set2DMode();
@@ -138,6 +139,7 @@ class FAST_EXPORT  View : public QOpenGLWidget, public ProcessObject, protected 
 
 		std::mutex m_mutex;
 		std::atomic_bool m_initialized = false;
+		std::chrono::high_resolution_clock::time_point m_startTime;
 };
 
 } // end namespace fast
