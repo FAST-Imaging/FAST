@@ -618,9 +618,18 @@ void Window::resetViews() {
     }
 }
 
+static QWidget* getFullscreenWindow() {
+	for(auto widget : QApplication::topLevelWidgets()) {
+		if(widget->isFullScreen() && widget->isVisible()) {
+			return window;
+		}
+	}
+	return nullptr;
+}
+
 void showMessage(const std::string& message, const std::string& title) {
     Window::initializeQtApp();
-    QMessageBox box;
+    QMessageBox box(getFullscreenWindow());
     box.setWindowTitle(title.c_str());
     box.setText(message.c_str());
     box.exec();
