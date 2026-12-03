@@ -255,5 +255,7 @@ public:
     virtual ~TimerCallbackClass() { std::cout << "Destroying TimerCallbackClass" << std::endl;};
 };
 
+QWidget* getFullscreenWidget();
+
 } // end namespace fast
 

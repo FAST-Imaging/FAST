@@ -361,6 +361,7 @@ void Window::start() {
 #endif
         mWidget->resize(mWidth, mHeight);
         mWidget->showFullScreen();
+	mWidget->raise();
     } else if(mMaximized) {
         mWidth = screenWidth;
         mHeight = screenHeight;
@@ -618,10 +619,10 @@ void Window::resetViews() {
     }
 }
 
-static QWidget* getFullscreenWindow() {
+QWidget* getFullscreenWidget() {
 	for(auto widget : QApplication::topLevelWidgets()) {
 		if(widget->isFullScreen() && widget->isVisible()) {
-			return window;
+			return widget;
 		}
 	}
 	return nullptr;
@@ -629,7 +630,7 @@ static QWidget* getFullscreenWindow() {
 
 void showMessage(const std::string& message, const std::string& title) {
     Window::initializeQtApp();
-    QMessageBox box(getFullscreenWindow());
+    QMessageBox box(getFullscreenWidget());
     box.setWindowTitle(title.c_str());
     box.setText(message.c_str());
     box.exec();
@@ -708,9 +709,19 @@ void showNotification(const std::string& text, float timeout) {
         }
     };
     Window::initializeQtApp();
-    auto label = new TransparentLabel(QString::fromStdString(text));
+    auto label = new TransparentLabel(QString::fromStdString(text), getFullscreenWidget());
+#ifdef WIN32
+    if(getFullscreenWidget() != nullptr) {
+        label->setWindowFlags(label->windowFlags() | Qt::WindowTransparentForInput);
+	label->setAttribute(Qt::WA_TransparentForMouseEvents);
+    } else {
+        label->setWindowFlags(Qt::WindowTransparentForInput | Qt::ToolTip | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint);
+        label->setAttribute(Qt::WA_ShowWithoutActivating);
+    }
+#else
     label->setWindowFlags(Qt::WindowTransparentForInput | Qt::ToolTip | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint);
     label->setAttribute(Qt::WA_ShowWithoutActivating);
+#endif
     label->setAttribute(Qt::WA_TranslucentBackground); // This is needed for opacity, but it makes the background go away.
     label->setStyleSheet("font-size: 48px; color: white; padding: 16px;");
     label->adjustSize();

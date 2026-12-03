@@ -6,6 +6,7 @@
 #include <QEventLoop>
 #include <FAST/Utility.hpp>
 #include <QCloseEvent>
+#include <FAST/Visualization/Window.hpp>
 
 namespace fast {
 
@@ -37,6 +38,8 @@ void TableWidget::init(const TableData& data) {
     auto layout = new QHBoxLayout();
     setLayout(layout);
     layout->addWidget(m_tableWidget);
+    setParent(getFullscreenWidget());
+    setWindowFlags(Qt::Window);
 }
 
 TableWidget::TableWidget(const TableData& data,
