@@ -13,13 +13,25 @@ on:
 env:
   BUILD_TYPE: Release
   ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
+  DOCKER_API_VERSION: 1.44
 
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
 
     steps:
+    - name: Free Disk Space (Ubuntu)
+      uses: jlumbroso/free-disk-space@main
+      with:
+        tool-cache: false
+        android: true
+        dotnet: false
+        haskell: false
+        large-packages: false
+        docker-images: false
+        swap-storage: false
+        
     - name: Checkout
       uses: actions/checkout@v4
 
@@ -54,6 +66,11 @@ jobs:
           sudo pip3 install --upgrade pip
           pip3 install numpy==1.19.5 pylddwrap==1.2.0 twine wheel==0.37.1
 
+          echo "===========> Free some space"
+          
+          sudo apt clean
+          sudo apt autoremove
+
           echo "===========> Install CUDA and TensorRT"
           
           wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-ubuntu1804.pin
@@ -62,7 +79,7 @@ jobs:
           sudo apt-key adv --fetch-keys https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/7fa2af80.pub
           sudo add-apt-repository "deb https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/ /"
           sudo apt-get update
-          sudo apt-get install -y cuda-toolkit-11-0 libcudnn8 libnvinfer-dev libnvonnxparsers-dev libnvparsers-dev
+          sudo apt-get install -y cuda-toolkit-11-0 libnvinfer-dev libnvonnxparsers-dev libnvparsers-dev
 
           echo "===========> Set work dir"
           
@@ -115,25 +132,28 @@ jobs:
           cmake --build build --config ${{env.BUILD_TYPE}} --target package -j 4
 
     - name: Upload Debian package
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: Debian package
         path: ${{github.workspace}}/build/fast_*.deb
         if-no-files-found: error
+        archive: false
 
     - name: Upload archive package
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: Archive package (tar.xz)
         path: ${{github.workspace}}/build/fast_*.tar.xz
         if-no-files-found: error
+        archive: false
 
     - name: Upload Python wheel
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: Python wheel
         path: ${{github.workspace}}/build/pyFAST-*.whl
         if-no-files-found: error
+        archive: false
 
     - name: Upload Debian package to release
       if: ${{ github.event_name == 'release' }}
