@@ -15,13 +15,14 @@
 
 namespace fast {
 
-void ImagePyramidRenderer::clearPyramid() {
-    // Clear buffer. Useful when processing a new image
-    // Delete all GL data
+void ImagePyramidRenderer::deleteGLContainerObjects() {
     for(auto item : mVAO) {
         glDeleteVertexArrays(1, &item.second);
     }
     mVAO.clear();
+}
+
+void ImagePyramidRenderer::deleteGLData() {
     for(auto item : mVBO) {
         glDeleteBuffers(1, &item.second);
     }
@@ -48,7 +49,7 @@ ImagePyramidRenderer::~ImagePyramidRenderer() {
         m_bufferThread->join();
         reportInfo() << "Buffer thread in ImagePyramidRenderer stopped" << reportEnd();
     }
-    clearPyramid(); // Free memory
+    deleteGLData(); // Free memory
     reportInfo() << "Pyramid cleared" << reportEnd();
 }
 

@@ -39,13 +39,14 @@ class FAST_EXPORT SegmentationRenderer : public ImageRendererBase, public LabelC
         std::string attributesToString() override;
         void loadAttributes() override;
         virtual ~SegmentationRenderer();
+        virtual void deleteGLContainerObjects() override;
     protected:
         void
         draw(Matrix4f perspectiveMatrix, Matrix4f viewingMatrix, float zNear, float zFar, bool mode2D, int viewWidth,
              int viewHeight) override;
         void drawPyramid(std::shared_ptr<SpatialDataObject> dataToRender, Matrix4f perspectiveMatrix, Matrix4f viewingMatrix, float zNear, float zFar, int viewWidth, int viewHeight);
         void drawNormal(std::unordered_map<uint, std::shared_ptr<SpatialDataObject>> dataToRender, Matrix4f perspectiveMatrix, Matrix4f viewingMatrix, float zNear, float zFar, bool mode2D) ;
-        virtual void deleteAllTextures() override;
+        virtual void deleteGLData() override;
         int loadTileTexture(std::string tileID);
 
         int mBorderRadius = 1;

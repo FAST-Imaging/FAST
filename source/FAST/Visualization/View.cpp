@@ -37,6 +37,8 @@ void View::addRenderer(Renderer::pointer renderer) {
 }
 
 void View::removeRenderer(Renderer::pointer rendererToRemove) {
+    makeCurrent(); // Deleting container object should happen in same context as they were created
+    rendererToRemove->deleteGLContainerObjects();
     std::lock_guard<std::mutex> lock(m_mutex);
 	mVolumeRenderers.erase(std::remove(mVolumeRenderers.begin(), mVolumeRenderers.end(), rendererToRemove), mVolumeRenderers.end());
     mNonVolumeRenderers.erase(std::remove(mNonVolumeRenderers.begin(), mNonVolumeRenderers.end(), rendererToRemove), mNonVolumeRenderers.end());
@@ -44,6 +46,9 @@ void View::removeRenderer(Renderer::pointer rendererToRemove) {
 }
 
 void View::removeAllRenderers() {
+    makeCurrent(); // Deleting container object should happen in same context as they were created
+    for(auto renderer : getRenderers())
+        renderer->deleteGLContainerObjects();
     std::lock_guard<std::mutex> lock(m_mutex);
     mVolumeRenderers.clear();
     mNonVolumeRenderers.clear();
@@ -481,6 +486,7 @@ void View::recalculateCamera() {
 
 void View::reinitialize() {
     m_initialized = false;
+    m_startTime = std::chrono::high_resolution_clock::now();
     initializeGL();
 }
 
@@ -493,7 +499,6 @@ void View::initializeGL() {
     //QGLFunctions *fun = Window::getMainGLContext()->functions();
     initializeOpenGLFunctions();
     glViewport(0, 0, this->width(), this->height());
-    glEnable(GL_TEXTURE_2D);
     // Update all renderes, so that getBoundingBox works
     std::vector<Renderer::pointer> renderers = getRenderers();
     try {

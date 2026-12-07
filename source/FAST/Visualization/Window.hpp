@@ -63,6 +63,10 @@ class FAST_EXPORT  Window : public QObject, public AttributeObject {
         void disableFullscreen();
         void setTitle(std::string);
         void clearViews();
+        /**
+         * @brief Remove all widgets connected to this window
+         */
+        void clearWidgets();
         std::vector<View*> getViews();
         View* getView(uint i);
         void addView(View* view);
@@ -139,6 +143,10 @@ class FAST_EXPORT  Window : public QObject, public AttributeObject {
          */
         void timerCallback(TimerCallbackClass* callback, int milliseconds);
         static QSurface* getQSurface();
+        /**
+         * @brief Remove all renderers from all views
+         */
+        virtual void removeAllRenderers();
 protected:
         void startComputationThread();
         void stopComputationThread();

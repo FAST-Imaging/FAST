@@ -34,6 +34,7 @@ class FAST_EXPORT BoundingBoxRenderer : public LabelColorRenderer {
         std::string attributesToString() override;
         void loadAttributes() override;
         virtual ~BoundingBoxRenderer();
+        virtual void deleteGLContainerObjects() override;
     protected:
         void
         draw(Matrix4f perspectiveMatrix, Matrix4f viewingMatrix, float zNear, float zFar, bool mode2D, int viewWidth,

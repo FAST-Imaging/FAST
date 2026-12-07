@@ -281,7 +281,32 @@ void SegmentationLabelRenderer::setLabelNames(std::map<uint, std::string> labelN
     setModified(true);
 }
 
+void SegmentationLabelRenderer::deleteGLContainerObjects() {
+    for(auto vao : mVAO) {
+        glDeleteVertexArrays(1, &vao.second);
+    }
+    mVAO.clear();
+}
 
+void SegmentationLabelRenderer::deleteGLData() {
+    // GL cleanup
+    for(auto vbo : mVBO) {
+        glDeleteBuffers(1, &vbo.second);
+    }
+    mVBO.clear();
+    for(auto ebo : mEBO) {
+        glDeleteBuffers(1, &ebo.second);
+    }
+    mEBO.clear();
+    for(auto texture : mTexturesToRender) {
+        glDeleteTextures(1, &texture.second);
+    }
+    mTexturesToRender.clear();
+}
+
+SegmentationLabelRenderer::~SegmentationLabelRenderer() noexcept {
+    deleteGLData();
+}
 
 } // end namespace fast
 

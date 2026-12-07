@@ -22,7 +22,8 @@ class FAST_EXPORT ImagePyramidRenderer : public Renderer {
         bool getSharpening() const;
         void loadAttributes() override;
         ~ImagePyramidRenderer();
-        void clearPyramid();
+        void deleteGLData();
+        virtual void deleteGLContainerObjects() override;
     private:
         void
         draw(Matrix4f perspectiveMatrix, Matrix4f viewingMatrix, float zNear, float zFar, bool mode2D, int viewWidth,

@@ -538,6 +538,20 @@ void Window::clearViews() {
     mThread->clearViews();
 }
 
+void Window::clearWidgets() {
+    for(auto layout : {m_mainRightLayout, m_mainLeftLayout, m_mainBottomLayout, m_mainTopLayout}) {
+        QLayoutItem* item;
+        while((item = layout->takeAt(0)) != nullptr) {
+            // Delete the widget if the item has one
+            if(QWidget* widget = item->widget()) {
+                widget->deleteLater();
+            }
+            // Delete the layout item wrapper
+            delete item;
+        }
+    }
+}
+
 std::shared_ptr<ComputationThread> Window::getComputationThread() {
     return mThread;
 }
@@ -761,6 +775,14 @@ void Window::timerCallback(TimerCallbackClass* callback, int milliseconds) {
         callback->handle();
     });
     timer->start();
+}
+
+
+void Window::removeAllRenderers() {
+    std::vector<View*> views = getViews();
+    for(View* view : views) {
+        view->removeAllRenderers();
+    }
 }
 
 } // end namespace fast

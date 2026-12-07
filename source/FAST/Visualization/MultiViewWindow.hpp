@@ -24,7 +24,6 @@ class FAST_EXPORT MultiViewWindow : public Window {
         )
         void addView(View* view);
         void addRenderer(int viewIndex, Renderer::pointer renderer);
-        void removeAllRenderers();
         void setHorizontalMode();
         void setVerticalMode();
         void setBackgroundColor(Color color);

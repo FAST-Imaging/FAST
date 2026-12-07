@@ -284,4 +284,11 @@ void LineRenderer::setOpacity(float opacity) {
     m_opacity = opacity;
 }
 
+void LineRenderer::deleteGLContainerObjects() {
+    for(auto vao : mVAO) {
+        glDeleteVertexArrays(1, &vao.second);
+    }
+    mVAO.clear();
+}
+
 } // end namespace fast

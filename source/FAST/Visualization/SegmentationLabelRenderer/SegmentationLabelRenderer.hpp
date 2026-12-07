@@ -42,7 +42,10 @@ class FAST_EXPORT SegmentationLabelRenderer : public LabelColorRenderer {
         draw(Matrix4f perspectiveMatrix, Matrix4f viewingMatrix, float zNear, float zFar, bool mode2D, int viewWidth,
              int viewHeight) override;
         void loadAttributes() override;
+        virtual void deleteGLContainerObjects() override;
+        ~SegmentationLabelRenderer();
     protected:
+        void deleteGLData();
         void execute() override;
 
         std::unordered_map<uint, uint> mTexturesToRender;

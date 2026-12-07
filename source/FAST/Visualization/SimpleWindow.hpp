@@ -30,7 +30,6 @@ class FAST_EXPORT SimpleWindow : public Window {
                          uint, height, = 0);
         void addRenderer(std::shared_ptr<Renderer> renderer);
         void addWidget(QWidget* widget);
-        void removeAllRenderers();
         View* getView();
         ~SimpleWindow();
         std::shared_ptr<SimpleWindow> connect(std::shared_ptr<Renderer> renderer);

@@ -62,6 +62,11 @@ class FAST_EXPORT  Renderer : public ProcessObject, protected QOpenGLFunctions_3
         bool is2DOnly() const;
         bool is3DOnly() const;
         void loadAttributes() override;
+        /**
+         * @brief Delete OpenGL container objects
+         * Method for deleting OpenGL container objects such as VAOs.
+         */
+        virtual void deleteGLContainerObjects() {};
     protected:
         Renderer();
         virtual void execute() override;

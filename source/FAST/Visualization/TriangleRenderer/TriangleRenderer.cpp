@@ -187,4 +187,11 @@ uint TriangleRenderer::addInputConnection(DataChannel::pointer port) {
     return Renderer::addInputConnection(port);
 }
 
+void TriangleRenderer::deleteGLContainerObjects() {
+    for(auto vao : mVAO) {
+        glDeleteVertexArrays(1, &vao.second);
+    }
+    mVAO.clear();
+}
+
 } // namespace fast

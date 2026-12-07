@@ -33,15 +33,18 @@ ImageRenderer::ImageRenderer(float level, float window, float opacity, bool appl
 }
 
 ImageRenderer::~ImageRenderer() {
-    deleteAllTextures();
+    deleteGLData();
 }
 
-void ImageRendererBase::deleteAllTextures() {
-    // GL cleanup
+void ImageRendererBase::deleteGLContainerObjects() {
     for(auto vao : mVAO) {
         glDeleteVertexArrays(1, &vao.second);
     }
     mVAO.clear();
+}
+
+void ImageRendererBase::deleteGLData() {
+    // GL cleanup
     for(auto vbo : mVBO) {
         glDeleteBuffers(1, &vbo.second);
     }

@@ -72,7 +72,10 @@ class FAST_EXPORT  TextRenderer : public Renderer {
         draw(Matrix4f perspectiveMatrix, Matrix4f viewingMatrix, float zNear, float zFar, bool mode2D, int viewWidth,
              int viewHeight) override;
         void loadAttributes();
+        virtual void deleteGLContainerObjects() override;
+        ~TextRenderer();
     private:
+        void deleteGLData();
 
         std::unordered_map<uint, uint> mTexturesToRender;
         std::unordered_map<uint, std::shared_ptr<Text>> mTextUsed;

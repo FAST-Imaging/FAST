@@ -7,10 +7,6 @@ void SimpleWindow::addRenderer(std::shared_ptr<Renderer> renderer) {
     getViews()[0]->addRenderer(renderer);
 }
 
-void SimpleWindow::removeAllRenderers() {
-    getViews()[0]->removeAllRenderers();
-}
-
 SimpleWindow::~SimpleWindow() {
 }
 

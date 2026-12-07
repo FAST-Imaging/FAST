@@ -280,6 +280,33 @@ void TextRenderer::setPositionType(PositionType position) {
     m_positionType = position;
 }
 
+void TextRenderer::deleteGLContainerObjects() {
+    for(auto vao : mVAO) {
+        glDeleteVertexArrays(1, &vao.second);
+    }
+    mVAO.clear();
+}
+
+void TextRenderer::deleteGLData() {
+    // GL cleanup
+    for(auto vbo : mVBO) {
+        glDeleteBuffers(1, &vbo.second);
+    }
+    mVBO.clear();
+    for(auto ebo : mEBO) {
+        glDeleteBuffers(1, &ebo.second);
+    }
+    mEBO.clear();
+    for(auto texture : mTexturesToRender) {
+        glDeleteTextures(1, &texture.second);
+    }
+    mTexturesToRender.clear();
+}
+
+TextRenderer::~TextRenderer() {
+    deleteGLData();
+}
+
 } // end namespace fast
 
 

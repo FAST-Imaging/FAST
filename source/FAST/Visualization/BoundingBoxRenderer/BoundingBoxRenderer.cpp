@@ -19,6 +19,12 @@ BoundingBoxRenderer::BoundingBoxRenderer(float borderSize, std::map<uint, Color>
     setBorderSize(borderSize);
 }
 
+void BoundingBoxRenderer::deleteGLContainerObjects() {
+    for(auto vao : mVAO) {
+        glDeleteVertexArrays(1, &vao.second);
+    }
+    mVAO.clear();
+}
 
 BoundingBoxRenderer::~BoundingBoxRenderer() {
 	glDeleteBuffers(1, &m_colorsUBO);

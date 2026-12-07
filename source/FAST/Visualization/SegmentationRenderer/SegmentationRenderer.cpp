@@ -482,15 +482,17 @@ void SegmentationRenderer::setOpacity(float opacity, float borderOpacity) {
     }
 }
 
-void SegmentationRenderer::deleteAllTextures() {
-    ImageRendererBase::deleteAllTextures();
-
-    // Clear buffer. Useful when processing a new image
-    // Delete all GL data
+void SegmentationRenderer::deleteGLContainerObjects() {
+    ImageRendererBase::deleteGLContainerObjects();
     for(auto item : mPyramidVAO) {
         glDeleteVertexArrays(1, &item.second);
     }
     mPyramidVAO.clear();
+}
+
+void SegmentationRenderer::deleteGLData() {
+    ImageRendererBase::deleteGLData();
+
     for(auto item : mPyramidVBO) {
         glDeleteBuffers(1, &item.second);
     }
@@ -516,7 +518,7 @@ SegmentationRenderer::~SegmentationRenderer() {
         m_bufferThread->join();
         reportInfo() << "Buffer thread in SegmentationRenderer stopped" << reportEnd();
     }
-    deleteAllTextures();
+    deleteGLData();
     reportInfo() << "Textures cleared" << reportEnd();
 }
 

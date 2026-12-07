@@ -50,6 +50,7 @@ class FAST_EXPORT TriangleRenderer : public Renderer {
          * @param ignore
          */
         void setIgnoreInvertedNormals(bool ignore);
+        virtual void deleteGLContainerObjects();
     private:
         void
         draw(Matrix4f perspectiveMatrix, Matrix4f viewingMatrix, float zNear, float zFar, bool mode2D, int viewWidth,

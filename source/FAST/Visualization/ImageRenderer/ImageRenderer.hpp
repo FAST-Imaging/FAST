@@ -12,7 +12,8 @@ namespace fast {
 class ImageRendererBase : public virtual Renderer {
     protected:
         ImageRendererBase() {};
-        virtual void deleteAllTextures();
+        virtual void deleteGLData();
+        void deleteGLContainerObjects() override;
         std::unordered_map<uint, uint> mTexturesToRender;
         std::unordered_map<uint, Image::pointer> mImageUsed;
         /**

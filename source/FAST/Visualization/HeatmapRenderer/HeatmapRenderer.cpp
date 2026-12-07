@@ -48,13 +48,13 @@ HeatmapRenderer::HeatmapRenderer(bool hideChannelZero, bool useInterpolation, fl
 void HeatmapRenderer::setChannelColor(uint channel, Color color) {
     mColors[channel] = color;
     mColorsModified = true;
-    deleteAllTextures();
+    deleteGLData();
 }
 
 void HeatmapRenderer::setChannelHidden(uint channel, bool hide) {
     mHide[channel] = hide;
     mColorsModified = true;
-    deleteAllTextures();
+    deleteGLData();
 }
 
 void HeatmapRenderer::draw(Matrix4f perspectiveMatrix, Matrix4f viewingMatrix, float zNear, float zFar, bool mode2D,
@@ -331,19 +331,19 @@ void HeatmapRenderer::setMinConfidence(float confidence) {
     if(confidence < 0 || confidence > 1)
         throw Exception("Confidence given to setMinimumConfidence has to be within [0, 1]", __LINE__, __FILE__);
     mMinConfidence = confidence;
-    deleteAllTextures();
+    deleteGLData();
 }
 
 void HeatmapRenderer::setMaxOpacity(float opacity) {
     if(opacity < 0 || opacity > 1)
         throw Exception("Opacity given to setMaxOpacity has to be within [0, 1]", __LINE__, __FILE__);
     mMaxOpacity = opacity;
-    deleteAllTextures();
+    deleteGLData();
 }
 
 void HeatmapRenderer::setInterpolation(bool useInterpolation) {
     mUseInterpolation = useInterpolation;
-    deleteAllTextures();
+    deleteGLData();
 }
 
 

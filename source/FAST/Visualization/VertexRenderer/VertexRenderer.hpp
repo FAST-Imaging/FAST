@@ -52,6 +52,7 @@ class FAST_EXPORT  VertexRenderer : public LabelColorRenderer {
         void
         draw(Matrix4f perspectiveMatrix, Matrix4f viewingMatrix, float zNear, float zFar, bool mode2D, int viewWidth,
              int viewHeight);
+        virtual void deleteGLContainerObjects();
     private:
         float mDefaultPointSize;
         float m_opacity;

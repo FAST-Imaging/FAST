@@ -12,12 +12,6 @@ void MultiViewWindow::addRenderer(
     getView(viewIndex)->addRenderer(renderer);
 }
 
-void MultiViewWindow::removeAllRenderers() {
-    std::vector<View*> views = getViews();
-    for(View* view : views) {
-        view->removeAllRenderers();
-    }
-}
 MultiViewWindow::MultiViewWindow(int viewCount, Color bgcolor, int width, int height, bool verticalMode, std::vector<std::string> labels) {
     setNrOfViews(viewCount);
     setBackgroundColor(bgcolor);
