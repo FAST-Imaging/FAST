@@ -785,4 +785,49 @@ void Window::removeAllRenderers() {
     }
 }
 
+void Window::setWidgetSpacing(int spacing) {
+    m_mainTopLayout->setSpacing(spacing);
+    m_mainBottomLayout->setSpacing(spacing);
+    m_mainRightLayout->setSpacing(spacing);
+    m_mainLeftLayout->setSpacing(spacing);
+}
+
+void Window::setWidgetSpacing(int spacing, WidgetPosition position) {
+    switch(position) {
+        case WidgetPosition::TOP:
+	    m_mainTopLayout->setSpacing(spacing);
+	    break;
+        case WidgetPosition::BOTTOM:
+	    m_mainBottomLayout->setSpacing(spacing);
+	    break;
+        case WidgetPosition::RIGHT:
+	    m_mainRightLayout->setSpacing(spacing);
+	    break;
+        case WidgetPosition::LEFT:
+	    m_mainLeftLayout->setSpacing(spacing);
+	    break;
+    }
+}
+
+void setStyleSheet(const std::string& stylesheet) {
+    Window::initializeQtApp();
+    auto application = qobject_cast<QApplication*>(QApplication::instance());
+    if(application)
+        application->setStyleSheet(stylesheet.c_str());
+}
+
+void setStyleSheetFile(const std::string &path) {
+    Window::initializeQtApp();
+    auto application = qobject_cast<QApplication*>(QApplication::instance());
+    if(application) {
+        QFile file(path.c_str());
+        if(!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            throw Exception("Unable to open file " + path);
+        }
+        QTextStream in(&file);
+        application->setStyleSheet(in.readAll());
+    }
+}
+
+
 } // end namespace fast

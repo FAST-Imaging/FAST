@@ -147,6 +147,8 @@ class FAST_EXPORT  Window : public QObject, public AttributeObject {
          * @brief Remove all renderers from all views
          */
         virtual void removeAllRenderers();
+	void setWidgetSpacing(int spacing);
+	void setWidgetSpacing(int spacing, WidgetPosition position);
 protected:
         void startComputationThread();
         void stopComputationThread();
@@ -266,6 +268,20 @@ public:
 #ifndef SWIG
 QWidget* getFullscreenWidget();
 #endif
+
+/**
+ * @brief Set a Qt stylesheet to style all widgets in this application.
+ * Uses a syntax similar to that of CSS, called Qt Style Sheets (QSS).
+ * @param stylesheet Stylesheet as string
+ */
+FAST_EXPORT void setStyleSheet(const std::string& stylesheet);
+
+/**
+ * @brief Load Qt stylesheet from a file to style all widgets in this application.
+ * Uses a syntax similar to that of CSS, called Qt Style Sheets (QSS).
+ * @param path Path to stylesheet file to load
+ */
+FAST_EXPORT void setStyleSheetFile(const std::string& path);
 
 } // end namespace fast
 
